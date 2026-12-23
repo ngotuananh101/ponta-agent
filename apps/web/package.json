@@ -14,6 +14,7 @@
   "dependencies": {
     "@heroui/react": "3.2.9",
     "@heroui/styles": "3.2.9",
+    "@ponta/pusher-transport": "workspace:*",
     "next": "16.5.3",
     "pg": "8.23.1",
     "react": "19.3.1",

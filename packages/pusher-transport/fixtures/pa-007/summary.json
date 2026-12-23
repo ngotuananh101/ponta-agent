@@ -1,0 +1,72 @@
+{
+  "recordedAt": "2026-12-23T10:22:26.168Z",
+  "node": "v26.15.1",
+  "libraries": {
+    "pusher-js": "8.6.0",
+    "pusher": "5.3.4"
+  },
+  "nextChannelAuth": "route-handler",
+  "target": {
+    "target": "cloud",
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "kết nối Web và Node bằng cùng cấu hình công khai",
+        "passed": true,
+        "detail": "web=connected, node=connected, socket_id có mặt (đã ẩn)"
+      },
+      {
+        "name": "ký kênh private và đăng ký kênh hai phía",
+        "passed": true,
+        "detail": "web ký qua Next.js HTTP 200 (1 lần), node ký 1 lần"
+      },
+      {
+        "name": "sự kiện client Web -> Node kèm metadata",
+        "passed": true,
+        "detail": "seq=1, metadata đủ, độ trễ 53ms"
+      },
+      {
+        "name": "sự kiện client Node -> Web kèm metadata",
+        "passed": true,
+        "detail": "seq=2, metadata đủ, độ trễ 43ms"
+      },
+      {
+        "name": "sự kiện server tới cả Web và Node kèm metadata",
+        "passed": true,
+        "detail": "HTTP 200, cả hai phía nhận, metadata đủ"
+      },
+      {
+        "name": "chữ ký kênh sai bị từ chối",
+        "passed": true,
+        "detail": "pusher:error, không vào được kênh"
+      },
+      {
+        "name": "ngắt và kết nối lại Node, ký kênh lại",
+        "passed": true,
+        "detail": "disconnected -> connected, ký kênh lại (1 -> 2 lần), socket_id đã đổi (giá trị đã ẩn)"
+      },
+      {
+        "name": "trao đổi tiếp sau kết nối lại Web -> Node",
+        "passed": true,
+        "detail": "seq=4, metadata đủ, độ trễ 48ms"
+      }
+    ],
+    "authCalls": {
+      "web": 1,
+      "node": 2,
+      "nextHttpStatuses": [200]
+    },
+    "stateTransitions": {
+      "web": ["connected", "disconnected"],
+      "node": [
+        "connected",
+        "disconnected",
+        "connecting",
+        "connected",
+        "disconnected"
+      ]
+    },
+    "durationMs": 1369
+  },
+  "passed": true
+}
