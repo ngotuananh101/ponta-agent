@@ -3,6 +3,7 @@ WORKDIR /app
 RUN npm install -g pnpm@12.29.0
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/web/package.json apps/web/package.json
+COPY packages/claude-adapter/package.json packages/claude-adapter/package.json
 RUN pnpm install --frozen-lockfile --filter @ponta/web...
 
 FROM node:26-alpine AS builder

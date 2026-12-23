@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-12-23T09:38:28.570Z",
+  "provider": "custom-gateway",
+  "model": "agentrouter/deepseek-v4.1-flash",
+  "anthropicDirect": "DEFERRED",
+  "results": {
+    "text": true,
+    "code": true,
+    "tool": true,
+    "refusal": true,
+    "error": true
+  },
+  "allPassed": true
+}
