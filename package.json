@@ -1,0 +1,10 @@
+{
+  "name": "ponta-agent",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "backlog:export": "node scripts/export-backlog.mjs",
+    "backlog:check": "node scripts/export-backlog.mjs --check"
+  },
+  "license": "MIT"
+}
