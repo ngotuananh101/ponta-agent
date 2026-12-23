@@ -2,9 +2,23 @@
   "name": "ponta-agent",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
+    "build": "turbo run build",
+    "lint": "biome check .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "dev": "turbo run dev",
     "backlog:export": "node scripts/export-backlog.mjs",
     "backlog:check": "node scripts/export-backlog.mjs --check"
   },
-  "license": "MIT"
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2"
+  }
 }
