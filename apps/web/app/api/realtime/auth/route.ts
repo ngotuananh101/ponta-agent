@@ -1,9 +1,9 @@
 /**
- * Ký kênh private cho PA-007 bằng thư viện `pusher` phía Next.js.
+ * Ký kênh private cho spike PA-007/PA-068 bằng thư viện `pusher` phía Next.js.
  *
  * Đây là cổng spike, không phải cơ chế phân quyền sản phẩm: route chỉ hoạt
  * động khi harness đặt `REALTIME_SPIKE_ENABLED=1` cho tiến trình Next.js
- * cục bộ của nó, chỉ ký kênh `private-pa007-*` của harness và đọc cấu hình
+ * cục bộ của nó, chỉ ký kênh `private-pa007-*`/`private-pa068-*` của harness và đọc cấu hình
  * Pusher Cloud từ 4 biến chuẩn phía server (`PUSHER_APP_ID`, `PUSHER_KEY`,
  * `PUSHER_SECRET`, `PUSHER_CLUSTER`). Client không chọn đích. Kiểm tra
  * phiên đăng nhập, vai trò tab và phiếu ngắn hạn thuộc PA-030; khi đó
@@ -16,10 +16,16 @@ import { signChannel } from '@ponta/pusher-transport/server';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const SPIKE_CHANNEL = /^private-pa007-[A-Za-z0-9-]+$/;
+const SPIKE_CHANNEL = /^private-pa0(?:07|68)-[A-Za-z0-9-]+$/;
 
 export async function POST(request: Request) {
-  if (process.env[REALTIME_SPIKE_ENV] !== '1') {
+  // Spike gate is localhost-only: even if the env leaks into a deployment,
+  // remote callers never get a channel signature from this route.
+  const host = new URL(request.url).hostname;
+  if (
+    process.env[REALTIME_SPIKE_ENV] !== '1' ||
+    !['127.0.0.1', 'localhost', '::1'].includes(host)
+  ) {
     return Response.json({ error: 'not_found' }, { status: 404 });
   }
 

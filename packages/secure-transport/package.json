@@ -1,0 +1,32 @@
+{
+  "name": "@ponta/secure-transport",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./web-key": {
+      "default": "./dist/web-key.js",
+      "types": "./dist/web-key.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "spike:pa068": "tsc -p tsconfig.build.json && node dist/run-pa068.js"
+  },
+  "dependencies": {
+    "@ponta/pusher-transport": "workspace:*",
+    "libsodium-wrappers": "0.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

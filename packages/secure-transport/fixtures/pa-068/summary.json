@@ -1,0 +1,92 @@
+{
+  "task": "PA-068",
+  "date": "2026-12-23",
+  "target": "pusher-cloud",
+  "status": "HARNESS_PASS",
+  "checks": [
+    {
+      "name": "pairing fingerprint + pin, replacement key rejected",
+      "passed": true,
+      "detail": "both ends pinned after fingerprint confirmation; rogue agent key refused"
+    },
+    {
+      "name": "connect + subscribe private channel (web via Next.js auth)",
+      "passed": true,
+      "detail": "both connected to Pusher Cloud"
+    },
+    {
+      "name": "channel subscription both ends",
+      "passed": true,
+      "detail": "web auth via Next.js HTTP 200"
+    },
+    {
+      "name": "mutual handshake + key confirmation over relay",
+      "passed": true,
+      "detail": "handshake 154ms, sessions established both ends"
+    },
+    {
+      "name": "encrypted data web->agent, plaintext absent from frame",
+      "passed": true,
+      "detail": "decrypted ok, one-way 48ms, frame 256B JSON"
+    },
+    {
+      "name": "encrypted data agent->web",
+      "passed": true,
+      "detail": "reply decrypted ok"
+    },
+    {
+      "name": "tampered frame rejected, receive state not advanced",
+      "passed": true,
+      "detail": "tamper refused, original seq still accepted"
+    },
+    {
+      "name": "replay of accepted frame rejected",
+      "passed": true,
+      "detail": "old seq refused"
+    },
+    {
+      "name": "reconnect with fresh session; old-session frame rejected",
+      "passed": true,
+      "detail": "new handshake 146ms, old frame refused, data ok"
+    },
+    {
+      "name": "frame overhead measured",
+      "passed": true,
+      "detail": "0B->226B JSON (+226), 100B->359B JSON (+259), 1000B->1559B JSON (+559), 5000B->6892B JSON (+1892)"
+    }
+  ],
+  "handshakeMs": 146,
+  "dataMs": 48,
+  "durationMs": 1767,
+  "overhead": [
+    {
+      "plaintextBytes": 0,
+      "ciphertextBytes": 16,
+      "base64CiphertextBytes": 22,
+      "frameJsonBytes": 226,
+      "overheadBytes": 226
+    },
+    {
+      "plaintextBytes": 100,
+      "ciphertextBytes": 116,
+      "base64CiphertextBytes": 155,
+      "frameJsonBytes": 359,
+      "overheadBytes": 259
+    },
+    {
+      "plaintextBytes": 1000,
+      "ciphertextBytes": 1016,
+      "base64CiphertextBytes": 1355,
+      "frameJsonBytes": 1559,
+      "overheadBytes": 559
+    },
+    {
+      "plaintextBytes": 5000,
+      "ciphertextBytes": 5016,
+      "base64CiphertextBytes": 6688,
+      "frameJsonBytes": 6892,
+      "overheadBytes": 1892
+    }
+  ],
+  "note": "Fake data only. No secrets, channel name, socket ids or keys recorded. Harness pass alone is not PA-068 PASS."
+}

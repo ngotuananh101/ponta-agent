@@ -16,7 +16,8 @@
     "backlog:export": "node scripts/export-backlog.mjs",
     "backlog:check": "node scripts/export-backlog.mjs --check",
     "spike:pa005": "pnpm --filter @ponta/claude-adapter spike:pa005",
-    "spike:pa007": "pnpm --filter @ponta/pusher-transport spike:pa007"
+    "spike:pa007": "pnpm --filter @ponta/pusher-transport spike:pa007",
+    "spike:pa068": "pnpm --filter @ponta/secure-transport spike:pa068"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
