@@ -112,8 +112,8 @@ ponta-agent vault status|unlock|lock|change-password|migrate --to <mode>|restore
   hex), dùng để so sánh ngoài băng khi ghép thiết bị.
 - Giới hạn prototype: `vault unlock` chỉ mở khóa trong process-local của
   lệnh CLI đó và khóa lại ngay khi lệnh kết thúc. Chưa có daemon IPC
-  (PA-067) nên không giữ trạng thái unlocked xuyên process, và CLI không giả
-  vờ làm được điều đó.
+  production (PA-074 theo D18) nên không giữ trạng thái unlocked xuyên
+  process, và CLI không giả vờ làm được điều đó. Production NOT RUN.
 
 ### Windows
 
@@ -127,6 +127,10 @@ ponta-agent vault status|unlock|lock|change-password|migrate --to <mode>|restore
   O_EXCL + kiểm tra pid sống.
 - Chưa có bằng chứng chạy thật trên Windows trong prototype này; các điểm
   trên là hành vi theo thiết kế/code, cần verify trên máy Windows thật.
+  Theo D18 đây là Acceptance transferred sang PA-074 (Windows Credential
+  Manager thật, vault/CLI đa nền tảng, daemon/IPC, LOCKED enforcement),
+  không DEFERRED khỏi MVP: Platform NOT VERIFIED cho tới khi PA-074 chạy
+  thật; PASS spike PA-068 không thay bằng chứng Windows.
 
 ### Giới hạn khác
 

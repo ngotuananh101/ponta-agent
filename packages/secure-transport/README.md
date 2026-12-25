@@ -3,15 +3,18 @@
 Prototype PA-068: xác thực hai chiều và mã hóa frame giữa Web và Agent qua
 relay không tin cậy. **Đây là prototype spike để kiểm chứng, không phải
 production và không phải tuyên bố E2EE an toàn tuyệt đối.** Chưa có rà soát
-độc lập (PA-058). Trạng thái kiểm chứng ngày 23/12/2026: harness trên
-Pusher Cloud thật đã chạy **10/10** (`fixtures/pa-068/summary.json`,
-handshake 145ms, data một chiều 48ms, reconnect handshake 146ms; vai Web
-là pusher-js trong Node + Route Handler Next.js thật, chưa phải trình
-duyệt thật trên relay), và khóa Web đã chạy trên Chrome 157 desktop thật
-(IndexedDB + wrapped key `extractable=false`, reload giữ nguyên
-fingerprint). PA-068 tổng thể vẫn **BLOCKED, chưa PASS**: còn thiếu Web
-mobile thật, Firefox, keyring bị khóa/từ chối, Windows/macOS và các mục
-còn lại trong [spike PA-068](../../docs/spikes/PA-068.md). Xem thêm
+độc lập (PA-058) — Security assurance NOT CLAIMED. Trạng thái kiểm chứng
+cập nhật 25/12/2026 theo D18: harness trên Pusher Cloud thật đã chạy
+**10/10** (`fixtures/pa-068/summary.json`, handshake 145ms, data một chiều
+48ms, reconnect handshake 146ms; vai Web là pusher-js trong Node + Route
+Handler Next.js thật, chưa phải trình duyệt thật trên relay); khóa Web đã
+chạy trên Chrome 157 + Firefox 162 desktop thật và mobile emulated trong
+Docker 3/3 (IndexedDB + wrapped key `extractable=false`, reload giữ nguyên
+fingerprint, xóa DB pairing lại); matrix spike 24/24 PASS gồm hidden TTY
+thật và Linux keyring locked/denied thật. PA-068 là **Prototype PASS —
+SPIKE SCOPE ONLY, đã tick ngày 25/12/2026 theo D18**. Production NOT RUN: Windows/macOS
+production Platform NOT VERIFIED (PA-074), Web/mobile thật production
+PA-075, E2E LOCKED PA-049. Xem thêm
 [ADR 002](../../docs/adr/002-untrusted-cloud.md) và
 [kiến trúc](../../docs/architecture/overview.md).
 
@@ -142,8 +145,9 @@ lộ, hoặc đầu cuối bị chiếm, frame vẫn lộ.
   đa tab).
 - Test Node dùng `MemoryWrappedKeyStore` với backing Map dùng chung để mô
   phỏng reload/đa tab, và một fake IndexedDB có transaction serialize +
-  rollback để chạy wrapper. Bằng chứng trình duyệt thật hiện có là Chrome
-  157 desktop (23/12/2026); mobile/Firefox vẫn chưa chạy.
+  rollback để chạy wrapper. Bằng chứng trình duyệt hiện có: Chrome 157 +
+  Firefox 162 desktop thật và mobile emulated trong Docker (23–24/12/2026,
+  mục 24 spike); thiết bị mobile thật thuộc PA-075 production.
 
 ## Giới hạn và mối đe dọa không xử lý được
 
@@ -162,8 +166,8 @@ lộ, hoặc đầu cuối bị chiếm, frame vẫn lộ.
   (ngoài seq đơn điệu), giới hạn tốc độ, lưu trữ khóa Agent (keyring/file
   quyền) trong package này, tích hợp Pusher production, chunking frame lớn.
 - Chưa rà soát độc lập (PA-058). Không tuyên bố E2EE an toàn tuyệt đối hay
-  dùng cho production trước khi PA-068 PASS đầy đủ (gồm mobile/Firefox)
-  và có rà soát.
+  dùng cho production: PASS spike PA-068 (D18) không thay PA-074/PA-075
+  production, E2E LOCKED PA-049 và rà soát PA-058.
 
 ## API
 

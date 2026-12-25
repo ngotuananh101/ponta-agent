@@ -116,6 +116,62 @@ describe('identity, pairing payload and pinning', () => {
     expect(pin.record?.fingerprint).toBe(agent.fingerprint);
   });
 
+  it('pins from a fingerprint confirmed out of band, not from the payload', () => {
+    const agent = createIdentity();
+    // Out-of-band channel: the fingerprint as shown on the agent device,
+    // read from the identity itself before any pairing payload exists. The
+    // user confirms this value; it is never taken from the payload that
+    // arrives over the (untrusted) pairing channel.
+    const fingerprintShownOnAgentDevice = agent.fingerprint;
+    const userConfirmedFingerprint = ` ${fingerprintShownOnAgentDevice.toLowerCase()} `;
+
+    // Pairing channel: only the compact QR string travels, and it does not
+    // carry the fingerprint at all (decode derives it from the key).
+    const encoded = encodePairingPayload(
+      createPairingPayload(agent, 'agent', CONTEXT),
+    );
+    expect(encoded).not.toContain(fingerprintShownOnAgentDevice);
+    const receivedPayload = decodePairingPayload(encoded);
+
+    const pin = new PinnedPeer();
+    pin.pin(receivedPayload, userConfirmedFingerprint);
+    expect(pin.record?.fingerprint).toBe(fingerprintShownOnAgentDevice);
+    expect(pin.record?.identityPublicKey).toBe(
+      receivedPayload.identityPublicKey,
+    );
+  });
+
+  it('rejects a swapped pairing payload against the real out-of-band fingerprint', () => {
+    const agent = createIdentity();
+    const attacker = createIdentity();
+    // What the user reads on the genuine agent device, out of band.
+    const fingerprintShownOnAgentDevice = agent.fingerprint;
+
+    // The attacker substitutes its own payload on the pairing channel. It is
+    // internally consistent — its fingerprint matches its own key — so
+    // confirming with a fingerprint taken from the payload itself would
+    // accept it. Only the independent out-of-band value exposes the swap.
+    const swappedPayload = decodePairingPayload(
+      encodePairingPayload(createPairingPayload(attacker, 'agent', CONTEXT)),
+    );
+    expect(swappedPayload.fingerprint).toBe(attacker.fingerprint);
+    expect(swappedPayload.fingerprint).not.toBe(fingerprintShownOnAgentDevice);
+
+    const pin = new PinnedPeer();
+    expect(() =>
+      pin.pin(swappedPayload, fingerprintShownOnAgentDevice),
+    ).toThrow(/fingerprint/i);
+    expect(pin.record).toBeNull();
+
+    // The rejection leaves no poisoned state: the genuine payload still pins
+    // against the same out-of-band confirmation.
+    const genuinePayload = decodePairingPayload(
+      encodePairingPayload(createPairingPayload(agent, 'agent', CONTEXT)),
+    );
+    pin.pin(genuinePayload, fingerprintShownOnAgentDevice);
+    expect(pin.record?.fingerprint).toBe(fingerprintShownOnAgentDevice);
+  });
+
   it('rejects a replacement key and never auto-pins it', () => {
     const agent = createIdentity();
     const attacker = createIdentity();
